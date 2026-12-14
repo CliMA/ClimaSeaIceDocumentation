@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Antarctic Slope Current · ClimaSeaIce.jl</title><meta name="title" content="Antarctic Slope Current · ClimaSeaIce.jl"/><meta property="og:title" content="Antarctic Slope Current · ClimaSeaIce.jl"/><meta property="twitter:title" content="Antarctic Slope Current · ClimaSeaIce.jl"/><meta name="description" content="Documentation for ClimaSeaIce.jl."/><meta property="og:description" content="Documentation for ClimaSeaIce.jl."/><meta property="twitter:description" content="Documentation for ClimaSeaIce.jl."/><meta property="og:url" content="https://clima.github.io/ClimaSeaIceDocumentation/dev/literated/antarctic_slope_current_model/"/><meta property="twitter:url" content="https://clima.github.io/ClimaSeaIceDocumentation/dev/literated/antarctic_slope_current_model/"/><link rel="canonical" href="https://clima.github.io/ClimaSeaIceDocumentation/dev/literated/antarctic_slope_current_model/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script><link href="../../assets/documentercitations/citations-hover.css" rel="stylesheet" type="text/css"/><link href="../../assets/documentercitations/citations.css" rel="stylesheet" type="text/css"/><link href="../../assets/citations.css" rel="stylesheet" type="text/css"/><script src="../../assets/documentercitations/citations-data.js"></script><script src="../../assets/documentercitations/citations-hover.js"></script><script src="../../assets/documentercitations/citations-backlinks.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">ClimaSeaIce.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><span class="tocitem">Physics</span><ul><li><a class="tocitem" href="../../physics/thermodynamics/">Thermodynamics</a></li><li><a class="tocitem" href="../../physics/layered_snow_ice_implementation/">Layered snow + ice implementation</a></li><li><a class="tocitem" href="../../physics/dynamics_and_rheology/">Dynamics and Rheology</a></li><li><a class="tocitem" href="../../physics/discrete_strain_and_stress/">Discrete strain and stress</a></li></ul></li><li><span class="tocitem">Examples</span><ul><li><a class="tocitem" href="../freezing_bucket/">Freezing bucket</a></li><li><a class="tocitem" href="../melting_in_spring/">Melting in Spring</a></li><li><a class="tocitem" href="../freezing_of_a_lake/">Freezing of a Lake</a></li><li><a class="tocitem" href="../ice_advected_by_anticyclone/">Ice advected by anticyclone</a></li><li><a class="tocitem" href="../one_dimensional_ice_advection/">One-dimensional ice advection</a></li><li><a class="tocitem" href="../marginal_ice_advection/">Marginal sea ice advection</a></li><li><a class="tocitem" href="../landfast_sea_ice/">Landfast sea ice</a></li><li><a class="tocitem" href="../ice_advected_past_an_obstacle/">Ice advected past an obstacle</a></li><li><a class="tocitem" href="../arctic_basin_seasonal_cycle/">Arctic basin seasonal cycle</a></li><li class="is-active"><a class="tocitem" href>Antarctic Slope Current</a><ul class="internal"><li><a class="tocitem" href="#Install-dependencies"><span>Install dependencies</span></a></li><li><a class="tocitem" href="#Domain-and-bathymetry"><span>Domain and bathymetry</span></a></li><li><a class="tocitem" href="#Parameters"><span>Parameters</span></a></li><li><a class="tocitem" href="#Atmosphere"><span>Atmosphere</span></a></li><li><a class="tocitem" href="#Ice–ocean-fluxes"><span>Ice–ocean fluxes</span></a></li><li><a class="tocitem" href="#Sponges"><span>Sponges</span></a></li><li><a class="tocitem" href="#The-ocean"><span>The ocean</span></a></li><li><a class="tocitem" href="#The-sea-ice"><span>The sea ice</span></a></li><li><a class="tocitem" href="#Coupled-time-stepping"><span>Coupled time stepping</span></a></li><li><a class="tocitem" href="#The-slope-current"><span>The slope current</span></a></li></ul></li></ul></li><li><a class="tocitem" href="../../timestepping/">Timestepping</a></li><li><a class="tocitem" href="../../references/">References</a></li><li><span class="tocitem">Library</span><ul><li><a class="tocitem" href="../../library/outline/">Contents</a></li><li><a class="tocitem" href="../../library/public/">Public</a></li><li><a class="tocitem" href="../../library/internals/">Private</a></li><li><a class="tocitem" href="../../library/function_index/">Function index</a></li></ul></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Examples</a></li><li class="is-active"><a href>Antarctic Slope Current</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Antarctic Slope Current</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/CliMA/ClimaSeaIce.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/CliMA/ClimaSeaIce.jl/blob/main/examples/antarctic_slope_current_model.jl" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="The-Antarctic-Slope-Current"><a class="docs-heading-anchor" href="#The-Antarctic-Slope-Current">The Antarctic Slope Current</a><a id="The-Antarctic-Slope-Current-1"></a><a class="docs-heading-anchor-permalink" href="#The-Antarctic-Slope-Current" title="Permalink"></a></h1><p>This example couples an Oceananigans ocean to ClimaSeaIce sea ice in a coarse version of the Antarctic Slope Current configuration of <a href="../../references/#Si2022" id="Si2022-cite-1">Si <em>et al.</em> (2022)</a>. A reentrant channel runs along an idealized Antarctic continental slope. Easterly winds blow over a full sea-ice cover, the ice drags the ocean beneath it, and the ocean returns that stress to the ice. Sea ice enters through a sponge at the southern, coastal boundary, and ocean temperature and salinity are restored to Antarctic profiles in sponges at both boundaries.</p><p><a href="../../references/#Si2022" id="Si2022-cite-2">Si <em>et al.</em> (2022)</a> resolve eddies with 1 km grid spacing and run for years. Here we use 8 km and one month, enough for the wind-driven slope current and the coupled ice–ocean stress balance to form and for the slope current to begin to meander, but not for a field of eddies or for tides.</p><h2 id="Install-dependencies"><a class="docs-heading-anchor" href="#Install-dependencies">Install dependencies</a><a id="Install-dependencies-1"></a><a class="docs-heading-anchor-permalink" href="#Install-dependencies" title="Permalink"></a></h2><pre><code class="language-julia hljs">using Pkg
+pkg&quot;add Oceananigans, ClimaSeaIce, CairoMakie&quot;</code></pre><pre><code class="language-julia hljs">using Oceananigans
+using Oceananigans.Units
+using Oceananigans.Operators: ℑxᶠᵃᵃ, ℑyᵃᶠᵃ, ℑxyᶠᶜᵃ, ℑxyᶜᶠᵃ
+using ClimaSeaIce
+using ClimaSeaIce.SeaIceThermodynamics: LinearLiquidus, melting_temperature
+using Printf
+using CairoMakie
+
+arch = CPU()</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">Oceananigans.Architectures.CPU()</code></pre><h2 id="Domain-and-bathymetry"><a class="docs-heading-anchor" href="#Domain-and-bathymetry">Domain and bathymetry</a><a id="Domain-and-bathymetry-1"></a><a class="docs-heading-anchor-permalink" href="#Domain-and-bathymetry" title="Permalink"></a></h2><p>The channel is periodic in the along-slope direction <span>$x$</span> and bounded at the coast (<span>$y = 0$</span>) and offshore (<span>$y = L_y$</span>). A 500 m deep continental shelf drops to the 4000 m deep ocean across a hyperbolic-tangent slope centred 150 km offshore. Four 300 m deep, 50 km wide troughs cut across the shelf and fade out on the slope; their walls let the sea floor exert a form stress on the flow.</p><pre><code class="language-julia hljs">Lx = 400kilometers
+Ly = 450kilometers
+H = 4000           # m, deep-ocean depth
+shelf_depth = 500  # m
+slope_center = 150kilometers
+slope_width = 50kilometers
+
+trough_number = 4
+trough_depth = 300 # m
+trough_width = 50kilometers
+
+trough_centers = [Lx * (2n - 1) / 2trough_number for n in 1:trough_number]
+across_trough(x) = sum(exp(-((x - xₙ) / (trough_width / 2))^4) for xₙ in trough_centers)
+along_trough(y) = y &lt; slope_center - slope_width ? 1.0 :
+                  y &lt; slope_center ? cos(π / 2 * (y - slope_center + slope_width) / slope_width)^2 : 0.0
+
+trough(x, y) = trough_depth * across_trough(x) * along_trough(y)
+slope_step(y) = (1 + tanh((y - slope_center) / slope_width)) / 2
+sea_floor(x, y) = - (shelf_depth + trough(x, y)) - (H - shelf_depth - trough(x, y)) * slope_step(y)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">sea_floor (generic function with 1 method)</code></pre><p>The vertical grid is finest at the surface and coarsest at depth, with 7 of its 20 levels on the shelf.</p><pre><code class="language-julia hljs">Nx, Ny, Nz = 50, 56, 20
+z_faces(k) = - H * ((Nz + 1 - k) / Nz)^2
+
+underlying_grid = RectilinearGrid(arch;
+                                  size = (Nx, Ny, Nz),
+                                  x = (0, Lx),
+                                  y = (0, Ly),
+                                  z = z_faces,
+                                  halo = (7, 7, 7),
+                                  topology = (Periodic, Bounded, Bounded))
+
+grid = ImmersedBoundaryGrid(underlying_grid, GridFittedBottom(sea_floor))</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">50×56×20 ImmersedBoundaryGrid{Float64, Periodic, Bounded, Bounded} on CPU with 7×7×7 halo:
+├── immersed_boundary: GridFittedBottom(mean(z)=-2878.24, min(z)=-4000.0, max(z)=-490.0)
+├── underlying_grid: 50×56×20 RectilinearGrid{Float64, Periodic, Bounded, Bounded} on CPU with 7×7×7 halo
+├── Periodic x ∈ [0.0, 400000.0) regularly spaced with Δx=8000.0
+├── Bounded  y ∈ [0.0, 450000.0] regularly spaced with Δy=8035.71
+└── Bounded  z ∈ [-4000.0, -0.0] variably spaced with min(Δz)=10.0, max(Δz)=390.0</code></pre><h2 id="Parameters"><a class="docs-heading-anchor" href="#Parameters">Parameters</a><a id="Parameters-1"></a><a class="docs-heading-anchor-permalink" href="#Parameters" title="Permalink"></a></h2><p>Drag coefficients, the Coriolis parameter, and sea-ice properties follow Table 1 of <a href="../../references/#Si2022" id="Si2022-cite-3">Si <em>et al.</em> (2022)</a>.</p><pre><code class="language-julia hljs">ρₒ = 1026.0       # kg m⁻³, ocean reference density
+ρₐ = 1.3          # kg m⁻³, air density
+cₚ = 3991.0       # J kg⁻¹ K⁻¹, ocean heat capacity
+Cᵢₒ = 5.54e-3     # ice–ocean drag coefficient
+Cₐᵢ = 2e-3        # air–ice drag coefficient
+Cₐₒ = 1e-3        # air–ocean drag coefficient
+coriolis = FPlane(latitude = -63)
+
+ice_salinity = 6.0  # psu
+latent_heat = 334e3 # J kg⁻¹</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">334000.0</code></pre><h2 id="Atmosphere"><a class="docs-heading-anchor" href="#Atmosphere">Atmosphere</a><a id="Atmosphere-1"></a><a class="docs-heading-anchor-permalink" href="#Atmosphere" title="Permalink"></a></h2><p>The wind blows westward and northward, with a speed that decreases linearly offshore. The atmosphere is otherwise chosen to exchange no heat with the ice, so the ice thickness is set by the inflow at the coast rather than by thermodynamics.</p><pre><code class="language-julia hljs">Uₐ(y) = - 6 * (1 - y / Ly) # m s⁻¹
+Vₐ(y) = + 6 * (1 - y / Ly) # m s⁻¹
+wind_speed(y) = sqrt(Uₐ(y)^2 + Vₐ(y)^2)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">wind_speed (generic function with 1 method)</code></pre><p>ClimaSeaIce takes the top stress as the momentum flux out of the ice, which is minus the stress the wind exerts on it.</p><pre><code class="language-julia hljs">τₐᵢᵘ = Field{Face, Center, Nothing}(grid)
+τₐᵢᵛ = Field{Center, Face, Nothing}(grid)
+set!(τₐᵢᵘ, (x, y) -&gt; - ρₐ * Cₐᵢ * wind_speed(y) * Uₐ(y))
+set!(τₐᵢᵛ, (x, y) -&gt; - ρₐ * Cₐᵢ * wind_speed(y) * Vₐ(y))
+Oceananigans.BoundaryConditions.fill_halo_regions!((τₐᵢᵘ, τₐᵢᵛ))</code></pre><h2 id="Ice–ocean-fluxes"><a class="docs-heading-anchor" href="#Ice–ocean-fluxes">Ice–ocean fluxes</a><a id="Ice–ocean-fluxes-1"></a><a class="docs-heading-anchor-permalink" href="#Ice–ocean-fluxes" title="Permalink"></a></h2><p>The ocean surface feels the wind through open water and the ice through the ice cover. The heat flux from the ocean into the ice base is proportional to the departure of the surface temperature from the freezing point; it melts ice when the ocean is warmer than freezing and grows ice when the ocean is supercooled. Melting freshens the ocean and freezing rejects brine. The freezing point comes from ClimaSeaIce&#39;s linear liquidus, evaluated at the sea surface.</p><pre><code class="language-julia hljs">const liquidus = LinearLiquidus()
+@inline freezing_temperature(S) = melting_temperature(liquidus, S)
+
+@inline function ice_ocean_heat_flux(i, j, k, grid, T, S, uᵢ, vᵢ, u, v)
+    Nz = size(grid, 3)
+    Δu = ℑxᶠᵃᵃ(i, j, 1, grid, uᵢ) - ℑxᶠᵃᵃ(i, j, Nz, grid, u)
+    Δv = ℑyᵃᶠᵃ(i, j, 1, grid, vᵢ) - ℑyᵃᶠᵃ(i, j, Nz, grid, v)
+    u★ = sqrt(Cᵢₒ * (Δu^2 + Δv^2)) + 1e-3
+    @inbounds Tₒ = T[i, j, Nz]
+    @inbounds Sₒ = S[i, j, Nz]
+    return ρₒ * cₚ * 0.006 * u★ * (Tₒ - freezing_temperature(Sₒ))
+end
+
+@inline function ocean_u_flux(i, j, k, grid, ℵ, uᵢ, vᵢ, u, v, τₐ)
+    Nz = size(grid, 3)
+    @inbounds Δu = uᵢ[i, j, 1] - u[i, j, Nz]
+    Δv = ℑxyᶠᶜᵃ(i, j, 1, grid, vᵢ) - ℑxyᶠᶜᵃ(i, j, Nz, grid, v)
+    τᵢₒ = ρₒ * Cᵢₒ * sqrt(Δu^2 + Δv^2) * Δu
+    @inbounds τₐₒ = - Cₐₒ / Cₐᵢ * τₐ[i, j, 1]
+    a = ℑxᶠᵃᵃ(i, j, 1, grid, ℵ)
+    return - (a * τᵢₒ + (1 - a) * τₐₒ) / ρₒ
+end
+
+@inline function ocean_v_flux(i, j, k, grid, ℵ, uᵢ, vᵢ, u, v, τₐ)
+    Nz = size(grid, 3)
+    Δu = ℑxyᶜᶠᵃ(i, j, 1, grid, uᵢ) - ℑxyᶜᶠᵃ(i, j, Nz, grid, u)
+    @inbounds Δv = vᵢ[i, j, 1] - v[i, j, Nz]
+    τᵢₒ = ρₒ * Cᵢₒ * sqrt(Δu^2 + Δv^2) * Δv
+    @inbounds τₐₒ = - Cₐₒ / Cₐᵢ * τₐ[i, j, 1]
+    a = ℑyᵃᶠᵃ(i, j, 1, grid, ℵ)
+    return - (a * τᵢₒ + (1 - a) * τₐₒ) / ρₒ
+end
+
+@inline ocean_T_flux(i, j, k, grid, ℵ, Q) = @inbounds ℵ[i, j, 1] * Q[i, j, 1] / (ρₒ * cₚ)
+@inline ocean_S_flux(i, j, k, grid, ℵ, Q, S) = @inbounds ℵ[i, j, 1] * (S[i, j, size(grid, 3)] - ice_salinity) * Q[i, j, 1] / (ρₒ * latent_heat)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">ocean_S_flux (generic function with 1 method)</code></pre><p>The fluxes live in two-dimensional fields that the ocean boundary conditions and the ice model read. We create them now and connect them to the models once both exist.</p><pre><code class="language-julia hljs">Q  = Field{Center, Center, Nothing}(grid)
+Jᵘ = Field{Face,   Center, Nothing}(grid)
+Jᵛ = Field{Center, Face,   Nothing}(grid)
+Jᵀ = Field{Center, Center, Nothing}(grid)
+Jˢ = Field{Center, Center, Nothing}(grid)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">50×56×1 Field{Center, Center, Nothing} reduced over dims = (3,) on ImmersedBoundaryGrid on CPU
+├── grid: 50×56×20 ImmersedBoundaryGrid{Float64, Periodic, Bounded, Bounded} on CPU with 7×7×7 halo
+├── boundary conditions: FieldBoundaryConditions
+│   └── west: Periodic, east: Periodic, south: ZeroFlux, north: ZeroFlux, bottom: Nothing, top: Nothing, immersed: ZeroFlux
+└── data: 64×70×1 StaticStridesOffsetArray(::Array{Float64, 3}, -6:57, -6:63, 1:1) with eltype Float64 with indices -6:57×-6:63×1:1
+    └── max=0.0, min=0.0, mean=0.0</code></pre><h2 id="Sponges"><a class="docs-heading-anchor" href="#Sponges">Sponges</a><a id="Sponges-1"></a><a class="docs-heading-anchor-permalink" href="#Sponges" title="Permalink"></a></h2><p>Two 20 km-wide sponges restore the ocean to boundary profiles, with a rate that grows linearly toward each boundary. Offshore, cold fresh surface water lies over warm salty deep water; on the shelf, the water is at the freezing point and uniformly fresh. The front between the two sits over the slope.</p><pre><code class="language-julia hljs">sponge_width = 20kilometers
+southern_sponge(y) = max(0, 1 - y / sponge_width)
+northern_sponge(y) = max(0, 1 - (Ly - y) / sponge_width)
+sponge_mask(x, y, z) = southern_sponge(y) + northern_sponge(y)
+
+transition(z) = (1 + tanh((- z - 400) / 150)) / 2
+T_north(z) = - 1.8 + 2.3 * transition(z)
+S_north(z) = 34.2 + 0.5 * transition(z)
+S_south = 34.1
+T_south = freezing_temperature(S_south)
+
+T_front(y, z) = T_south + (T_north(z) - T_south) * slope_step(y)
+S_front(y, z) = S_south + (S_north(z) - S_south) * slope_step(y)
+
+T_target(x, y, z, t) = T_front(y, z)
+S_target(x, y, z, t) = S_front(y, z)
+
+restoring_rate = 1 / 12hours
+forcing = (T = Relaxation(rate = restoring_rate, mask = sponge_mask, target = T_target),
+           S = Relaxation(rate = restoring_rate, mask = sponge_mask, target = S_target),
+           u = Relaxation(rate = restoring_rate, mask = sponge_mask),
+           v = Relaxation(rate = restoring_rate, mask = sponge_mask))</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">(T = Relaxation{Float64}
+├── rate: 2.3148148148148147e-5
+├── mask: sponge_mask (generic function with 1 method)
+└── target: T_target (generic function with 1 method), S = Relaxation{Float64}
+├── rate: 2.3148148148148147e-5
+├── mask: sponge_mask (generic function with 1 method)
+└── target: S_target (generic function with 1 method), u = Relaxation{Float64}
+├── rate: 2.3148148148148147e-5
+├── mask: sponge_mask (generic function with 1 method)
+└── target: 0, v = Relaxation{Float64}
+├── rate: 2.3148148148148147e-5
+├── mask: sponge_mask (generic function with 1 method)
+└── target: 0)</code></pre><h2 id="The-ocean"><a class="docs-heading-anchor" href="#The-ocean">The ocean</a><a id="The-ocean-1"></a><a class="docs-heading-anchor-permalink" href="#The-ocean" title="Permalink"></a></h2><p>The ocean is hydrostatic with a free surface, WENO advection, and CATKE vertical mixing. Its surface fluxes come from the flux fields above; at the sea floor it feels quadratic drag.</p><pre><code class="language-julia hljs">bottom_drag = BulkDrag(coefficient = 2e-3)
+
+boundary_conditions = (u = FieldBoundaryConditions(top = FluxBoundaryCondition(Jᵘ), bottom = bottom_drag, immersed = bottom_drag),
+                       v = FieldBoundaryConditions(top = FluxBoundaryCondition(Jᵛ), bottom = bottom_drag, immersed = bottom_drag),
+                       T = FieldBoundaryConditions(top = FluxBoundaryCondition(Jᵀ)),
+                       S = FieldBoundaryConditions(top = FluxBoundaryCondition(Jˢ)))
+
+equation_of_state = LinearEquationOfState(thermal_expansion = 3e-5, haline_contraction = 7.8e-4)
+
+ocean = HydrostaticFreeSurfaceModel(grid;
+                                    coriolis,
+                                    forcing,
+                                    boundary_conditions,
+                                    buoyancy = SeawaterBuoyancy(; equation_of_state),
+                                    tracers = (:T, :S),
+                                    momentum_advection = WENO(order = 5),
+                                    tracer_advection = WENO(order = 5),
+                                    closure = CATKEVerticalDiffusivity(),
+                                    free_surface = SplitExplicitFreeSurface(grid; substeps = 30))</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">HydrostaticFreeSurfaceModel{CPU, ImmersedBoundaryGrid}(time = 0 seconds, iteration = 0)
+├── grid: 50×56×20 ImmersedBoundaryGrid{Float64, Periodic, Bounded, Bounded} on CPU with 7×7×7 halo
+├── timestepper: QuasiAdamsBashforth2TimeStepper
+├── tracers: (T, S, e)
+├── closure: CATKEVerticalDiffusivity{VerticallyImplicitTimeDiscretization}
+├── buoyancy: SeawaterBuoyancy with g=9.80665 and LinearEquationOfState(thermal_expansion=3.0e-5, haline_contraction=0.00078) with ĝ = NegativeZDirection()
+├── free surface: SplitExplicitFreeSurface with gravitational acceleration 9.80665 m s⁻²
+│   └── substepping: FixedSubstepNumber(21)
+├── advection scheme: 
+│   ├── momentum: WENO{3, Float64, Oceananigans.Utils.BackendOptimizedDivision}(order=5)
+│   ├── T: WENO{3, Float64, Oceananigans.Utils.BackendOptimizedDivision}(order=5)
+│   ├── S: WENO{3, Float64, Oceananigans.Utils.BackendOptimizedDivision}(order=5)
+│   └── e: WENO{3, Float64, Oceananigans.Utils.BackendOptimizedDivision}(order=5)
+├── vertical_coordinate: Oceananigans.Models.HydrostaticFreeSurfaceModels.ZCoordinate
+└── coriolis: Oceananigans.Coriolis.FPlane{Oceananigans.Advection.EnstrophyConserving{Float64}, Float64}</code></pre><p><a href="../../references/#Si2022" id="Si2022-cite-4">Si <em>et al.</em> (2022)</a> start from the offshore profile and spin up for years. We start with the front already over the slope, so the slope current can form within the month we run.</p><pre><code class="language-julia hljs">set!(ocean, T = (x, y, z) -&gt; T_front(y, z), S = (x, y, z) -&gt; S_front(y, z))</code></pre><h2 id="The-sea-ice"><a class="docs-heading-anchor" href="#The-sea-ice">The sea ice</a><a id="The-sea-ice-1"></a><a class="docs-heading-anchor-permalink" href="#The-sea-ice" title="Permalink"></a></h2><p>The ice has elasto-visco-plastic rheology. It feels the wind on top and the ocean surface velocity below, through a drag that is implicit in the ice velocity.</p><pre><code class="language-julia hljs">dynamics = SeaIceMomentumEquation(grid;
+                                  coriolis,
+                                  top_momentum_stress = (u = τₐᵢᵘ, v = τₐᵢᵛ),
+                                  bottom_momentum_stress = SemiImplicitStress(uₑ = ocean.velocities.u,
+                                                                              vₑ = ocean.velocities.v,
+                                                                              ρₑ = ρₒ, Cᴰ = Cᵢₒ),
+                                  rheology = ElastoViscoPlasticRheology(),
+                                  solver = SplitExplicitSolver(grid; substeps = 120))
+
+sea_ice = SeaIceModel(grid;
+                      dynamics,
+                      ice_salinity,
+                      top_heat_flux = 0,
+                      bottom_heat_flux = Q,
+                      advection = WENO(order = 5),
+                      timestepper = :ForwardEuler)
+
+set!(sea_ice, h = 1, ℵ = 1)</code></pre><p>Now that both models exist, we define the flux computations.</p><pre><code class="language-julia hljs">T, S = ocean.tracers.T, ocean.tracers.S
+u, v, _ = ocean.velocities
+uᵢ, vᵢ = sea_ice.velocities
+ℵ = sea_ice.ice_concentration
+
+Q_operation  = KernelFunctionOperation{Center, Center, Nothing}(ice_ocean_heat_flux, grid, T, S, uᵢ, vᵢ, u, v)
+Jᵘ_operation = KernelFunctionOperation{Face,   Center, Nothing}(ocean_u_flux, grid, ℵ, uᵢ, vᵢ, u, v, τₐᵢᵘ)
+Jᵛ_operation = KernelFunctionOperation{Center, Face,   Nothing}(ocean_v_flux, grid, ℵ, uᵢ, vᵢ, u, v, τₐᵢᵛ)
+Jᵀ_operation = KernelFunctionOperation{Center, Center, Nothing}(ocean_T_flux, grid, ℵ, Q)
+Jˢ_operation = KernelFunctionOperation{Center, Center, Nothing}(ocean_S_flux, grid, ℵ, Q, S)
+
+function compute_fluxes!()
+    set!(Q, Q_operation)
+    set!(Jᵘ, Jᵘ_operation)
+    set!(Jᵛ, Jᵛ_operation)
+    set!(Jᵀ, Jᵀ_operation)
+    set!(Jˢ, Jˢ_operation)
+    return nothing
+end</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">compute_fluxes! (generic function with 1 method)</code></pre><p>Ice enters through the southern sponge, where thickness and concentration relax to 1 m and full cover. Closer to the coast, the ice velocity is also nudged toward the free-drift inflow used by <a href="../../references/#Si2022" id="Si2022-cite-5">Si <em>et al.</em> (2022)</a>: <span>$-0.14$</span> m s⁻¹ along the slope and <span>$0.11$</span> m s⁻¹ offshore. The compact ice resists the nudge, so the ice actually drifts offshore much more slowly than this. The velocity sponge is half as wide as the thickness sponge, so the ice it pushes offshore converges where thickness is still restored, rather than piling up just beyond the sponge. The northern sponge relaxes thickness and concentration too, removing the ice that converges there.</p><pre><code class="language-julia hljs">ice_velocity_sponge(y) = max(0, 1 - y / (sponge_width / 2))
+
+ice_sponge_mask = Field{Center, Center, Nothing}(grid)
+uᵢ_sponge_mask  = Field{Face,   Center, Nothing}(grid)
+vᵢ_sponge_mask  = Field{Center, Face,   Nothing}(grid)
+set!(ice_sponge_mask, (x, y) -&gt; southern_sponge(y) + northern_sponge(y))
+set!(uᵢ_sponge_mask, (x, y) -&gt; ice_velocity_sponge(y))
+set!(vᵢ_sponge_mask, (x, y) -&gt; ice_velocity_sponge(y))
+
+ice_restoring_rate = 1 / 2hours
+
+function relax_sea_ice!(Δt)
+    r = min(1, Δt * ice_restoring_rate)
+    h = sea_ice.ice_thickness
+    interior(h) .+= r .* interior(ice_sponge_mask) .* (1 .- interior(h))
+    interior(ℵ) .+= r .* interior(ice_sponge_mask) .* (1 .- interior(ℵ))
+    interior(uᵢ) .+= r .* interior(uᵢ_sponge_mask) .* (-0.14 .- interior(uᵢ))
+    interior(vᵢ) .+= r .* interior(vᵢ_sponge_mask) .* (0.11 .- interior(vᵢ))
+    return nothing
+end</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">relax_sea_ice! (generic function with 1 method)</code></pre><h2 id="Coupled-time-stepping"><a class="docs-heading-anchor" href="#Coupled-time-stepping">Coupled time stepping</a><a id="Coupled-time-stepping-1"></a><a class="docs-heading-anchor-permalink" href="#Coupled-time-stepping" title="Permalink"></a></h2><p>We step the ocean with a <code>Simulation</code> and advance the sea ice in a callback after each ocean step, using the fluxes computed from the current state of both.</p><pre><code class="language-julia hljs">Δt = 5minutes
+simulation = Simulation(ocean; Δt, stop_time = 30days)
+
+function step_sea_ice!(sim)
+    compute_fluxes!()
+    time_step!(sea_ice, sim.Δt)
+    relax_sea_ice!(sim.Δt)
+    return nothing
+end
+
+simulation.callbacks[:sea_ice] = Callback(step_sea_ice!, IterationInterval(1))
+
+wall_time = Ref(time_ns())
+
+function progress(sim)
+    elapsed = 1e-9 * (time_ns() - wall_time[])
+    msg = @sprintf(&quot;time: %s, iteration: %d, max|u|: %.2f m s⁻¹, max|uᵢ|: %.2f m s⁻¹, wall time: %s&quot;,
+                   prettytime(sim), iteration(sim), maximum(abs, u), maximum(abs, uᵢ), prettytime(elapsed))
+    @info msg
+    wall_time[] = time_ns()
+    return nothing
+end
+
+add_callback!(simulation, progress, TimeInterval(5days))</code></pre><p>We save the ocean surface, the sea ice, and zonal means of the ocean and the ice. The surface speed is computed at cell centres from the two velocity components.</p><pre><code class="language-julia hljs">speed = Field(@at((Center, Center, Center), sqrt(u^2 + v^2)), indices = (:, :, Nz))
+
+surface_outputs = (; u = view(u, :, :, Nz), s = speed, T = view(T, :, :, Nz), S = view(S, :, :, Nz),
+                     h = sea_ice.ice_thickness, ℵ, uᵢ, vᵢ)
+
+simulation.output_writers[:surface] = JLD2Writer(ocean, surface_outputs;
+                                                 filename = &quot;antarctic_slope_current_surface.jld2&quot;,
+                                                 schedule = TimeInterval(1day),
+                                                 overwrite_files = true)
+
+zonal_mean_outputs = (; u = Average(u, dims = 1), T = Average(T, dims = 1), uᵢ = Average(uᵢ, dims = 1))
+
+simulation.output_writers[:zonal_mean] = JLD2Writer(ocean, zonal_mean_outputs;
+                                                    filename = &quot;antarctic_slope_current_zonal_mean.jld2&quot;,
+                                                    schedule = TimeInterval(1day),
+                                                    overwrite_files = true)
+
+run!(simulation)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi"><span class="sgr36"><span class="sgr1">[ Info: </span></span>Initializing simulation...
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>time: 0 seconds, iteration: 0, max|u|: 0.00 m s⁻¹, max|uᵢ|: 0.03 m s⁻¹, wall time: 41.077 seconds
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>    ... simulation initialization complete (28.747 seconds)
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>Executing initial time step...
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>    ... initial time step complete (15.437 seconds).
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>time: 5 days, iteration: 1440, max|u|: 0.31 m s⁻¹, max|uᵢ|: 0.19 m s⁻¹, wall time: 5.471 minutes
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>time: 10 days, iteration: 2880, max|u|: 0.59 m s⁻¹, max|uᵢ|: 0.20 m s⁻¹, wall time: 5.137 minutes
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>time: 15 days, iteration: 4320, max|u|: 0.53 m s⁻¹, max|uᵢ|: 0.21 m s⁻¹, wall time: 5.145 minutes
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>time: 20 days, iteration: 5760, max|u|: 0.55 m s⁻¹, max|uᵢ|: 0.21 m s⁻¹, wall time: 5.140 minutes
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>time: 25 days, iteration: 7200, max|u|: 0.52 m s⁻¹, max|uᵢ|: 0.21 m s⁻¹, wall time: 5.134 minutes
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>Simulation is stopping after running for 31.574 minutes.
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>Simulation time 30 days equals or exceeds stop time 30 days.
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>time: 30 days, iteration: 8640, max|u|: 0.49 m s⁻¹, max|uᵢ|: 0.21 m s⁻¹, wall time: 5.137 minutes</code></pre><h2 id="The-slope-current"><a class="docs-heading-anchor" href="#The-slope-current">The slope current</a><a id="The-slope-current-1"></a><a class="docs-heading-anchor-permalink" href="#The-slope-current" title="Permalink"></a></h2><p>The top row shows the sea-ice thickness and the ocean surface speed. The bottom row shows the zonal-mean zonal velocity of the ocean, with isotherms and the sea floor between troughs (solid) and along a trough (dashed), and the zonal-mean zonal velocity of the ice and of the ocean surface.</p><pre><code class="language-julia hljs">s_surface = FieldTimeSeries(&quot;antarctic_slope_current_surface.jld2&quot;, &quot;s&quot;)
+h_surface = FieldTimeSeries(&quot;antarctic_slope_current_surface.jld2&quot;, &quot;h&quot;)
+u_mean = FieldTimeSeries(&quot;antarctic_slope_current_zonal_mean.jld2&quot;, &quot;u&quot;)
+T_mean = FieldTimeSeries(&quot;antarctic_slope_current_zonal_mean.jld2&quot;, &quot;T&quot;)
+uᵢ_mean = FieldTimeSeries(&quot;antarctic_slope_current_zonal_mean.jld2&quot;, &quot;uᵢ&quot;)
+
+times = s_surface.times
+Nt = length(times)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">31</code></pre><p>Oceananigans&#39; Makie extension plots fields directly, takes their coordinates from the grid, and masks cells inside the sea floor. Coordinates are in metres, so we label the axes in kilometres.</p><pre><code class="language-julia hljs">km(values) = [string(round(Int, v / 1e3)) for v in values]
+
+set_theme!(Theme(fontsize = 16))
+fig = Figure(size = (1200, 900))
+
+n = Observable(Nt)
+title = @lift @sprintf(&quot;t = %s&quot;, prettytime(times[$n]))
+fig[0, :] = Label(fig, title, fontsize = 20, tellwidth = false)
+
+axh = Axis(fig[1, 1], xlabel = &quot;x (km)&quot;, ylabel = &quot;y (km)&quot;, xtickformat = km, ytickformat = km,
+           title = &quot;Sea-ice thickness (m)&quot;, aspect = DataAspect())
+axs_surface = Axis(fig[1, 3], xlabel = &quot;x (km)&quot;, ylabel = &quot;y (km)&quot;, xtickformat = km, ytickformat = km,
+                   title = &quot;Ocean surface speed (m s⁻¹)&quot;, aspect = DataAspect())
+axs = Axis(fig[2, 1], xlabel = &quot;y (km)&quot;, ylabel = &quot;z (m)&quot;, xtickformat = km,
+           title = &quot;Zonal-mean zonal velocity (m s⁻¹)&quot;)
+axm = Axis(fig[2, 3], xlabel = &quot;Zonal velocity (m s⁻¹)&quot;, ylabel = &quot;y (km)&quot;, ytickformat = km,
+           title = &quot;Zonal mean at the surface&quot;)
+
+hₙ = @lift h_surface[$n]
+sₙ = @lift s_surface[$n]
+ūₙ = @lift u_mean[$n]
+T̄ₙ = @lift T_mean[$n]
+ū_surfaceₙ = @lift view(u_mean[$n], 1, :, Nz)
+ūᵢₙ = @lift uᵢ_mean[$n]
+
+hm = heatmap!(axh, hₙ, colormap = :ice, colorrange = (0.95, 1.01))
+Colorbar(fig[1, 2], hm)
+
+hm = heatmap!(axs_surface, sₙ, colormap = :speed, colorrange = (0, 0.5))
+Colorbar(fig[1, 4], hm)
+
+umax = 0.3
+
+y = ynodes(grid, Center())
+hm = heatmap!(axs, ūₙ, colormap = :balance, colorrange = (-umax, umax), nan_color = :gray)
+contour!(axs, T̄ₙ, levels = -1.8:0.3:0.6, color = :black, linewidth = 1)
+lines!(axs, y, sea_floor.(0, y), color = :black, linewidth = 2)
+lines!(axs, y, sea_floor.(trough_centers[1], y), color = :black, linewidth = 2, linestyle = :dash)
+ylims!(axs, -H, 0)
+Colorbar(fig[2, 2], hm)
+
+lines!(axm, ūᵢₙ, label = &quot;sea ice&quot;)
+lines!(axm, ū_surfaceₙ, label = &quot;ocean surface&quot;, linestyle = :dash)
+axislegend(axm, position = :rb)
+
+save(&quot;antarctic_slope_current.png&quot;, fig)</code></pre><p><img src="../antarctic_slope_current.png" alt/></p><p>And an animation of the whole run:</p><pre><code class="language-julia hljs">CairoMakie.record(fig, &quot;antarctic_slope_current.mp4&quot;, 1:Nt, framerate = 8) do nn
+    n[] = nn
+end</code></pre><p><video src="../antarctic_slope_current.mp4" controls="true" title><a href="../antarctic_slope_current.mp4"></a></video></p><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../arctic_basin_seasonal_cycle/">« Arctic basin seasonal cycle</a><a class="docs-footer-nextpage" href="../../timestepping/">Timestepping »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Thursday 10 December 2026 02:20">Thursday 10 December 2026</span>. Using Julia version 1.12.7.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
