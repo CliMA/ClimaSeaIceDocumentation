@@ -13,6 +13,7 @@ phase_transitions = PhaseTransitions(; heat_capacity)</code></pre><pre class="do
 ├── heat_capacity: 2100.0
 ├── liquid_density: 999.8
 ├── liquid_heat_capacity: 4186.0
+├── ocean_density: 1026.0
 ├── reference_latent_heat: 334000.0
 ├── reference_temperature: 0.0
 └── liquidus: LinearLiquidus(freshwater_melting_temperature = 0.0, salinity_slope = 0.0542, depth_slope = 0.000789)</code></pre><p>We set the top ice temperature:</p><pre><code class="language-julia hljs">top_temperature = -10 # °C
@@ -50,54 +51,54 @@ function accumulate_timeseries(sim)
 end
 
 simulation.callbacks[:save] = Callback(accumulate_timeseries)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">Callback of accumulate_timeseries on IterationInterval(1)</code></pre><p>Now we&#39;re ready to run the simulation:</p><pre><code class="language-julia hljs">run!(simulation)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi"><span class="sgr36"><span class="sgr1">[ Info: </span></span>Initializing simulation...
-<span class="sgr36"><span class="sgr1">[ Info: </span></span>    ... simulation initialization complete (114.298 ms)
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>    ... simulation initialization complete (85.649 ms)
 <span class="sgr36"><span class="sgr1">[ Info: </span></span>Executing initial time step...
-<span class="sgr36"><span class="sgr1">[ Info: </span></span>    ... initial time step complete (632.586 ms).
-<span class="sgr36"><span class="sgr1">[ Info: </span></span>Simulation is stopping after running for 757.068 ms.
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>    ... initial time step complete (476.944 ms).
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>Simulation is stopping after running for 571.733 ms.
 <span class="sgr36"><span class="sgr1">[ Info: </span></span>Simulation time 10 days equals or exceeds stop time 10 days.</code></pre><h2 id="Visualizing-the-results"><a class="docs-heading-anchor" href="#Visualizing-the-results">Visualizing the results</a><a id="Visualizing-the-results-1"></a><a class="docs-heading-anchor-permalink" href="#Visualizing-the-results" title="Permalink"></a></h2><p>It&#39;d be a shame to run such a &quot;cool&quot; simulation without looking at the results. We&#39;ll visualize it with Makie:</p><p><code>timeseries</code> is a <code>Vector</code> of <code>Tuple</code>. So we have to do a bit of processing to build <code>Vector</code>s of time <code>t</code> and thickness <code>h</code>. It&#39;s not much work though:</p><pre><code class="language-julia hljs">t = [datum[1] for datum in timeseries]
 h = [datum[2] for datum in timeseries]
 ℵ = [datum[3] for datum in timeseries]
 V = h .* ℵ</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">1441-element Vector{Float64}:
  0.0
  1.996007984031936e-6
- 0.0008023922946022822
- 0.0016027248374503344
- 0.0023966439819149664
- 0.003184247367911522
- 0.0039656465427651486
- 0.004740953232358694
- 0.005510277142696641
- 0.006273725412309901
+ 0.0008023923670046186
+ 0.0016027249822521095
+ 0.0023966441985353595
+ 0.0031842476557851934
+ 0.00396564690134284
+ 0.004740953661106856
+ 0.005510277641096916
+ 0.006273725979858592
  ⋮
- 0.3260135450049049
- 0.32613581757659743
- 0.3262580447320305
- 0.32638022652105136
- 0.32650236299341745
- 0.32662445419879677
- 0.3267465001867681
- 0.32686850100682113
- 0.32699045670835675</code></pre><p>Just for fun, we also compute the velocity of the ice-water interface:</p><pre><code class="language-julia hljs">dVdt = @. (h[2:end] .* ℵ[2:end] - h[1:end-1] .* ℵ[1:end-1]) / simulation.Δt</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">1440-element Vector{Float64}:
+ 0.3260136129244111
+ 0.32613588554326994
+ 0.3262581127458702
+ 0.326380294582059
+ 0.32650243110159394
+ 0.3266245223541429
+ 0.3267465683892847
+ 0.326868569256509
+ 0.3269905250052167</code></pre><p>Just for fun, we also compute the velocity of the ice-water interface:</p><pre><code class="language-julia hljs">dVdt = @. (h[2:end] .* ℵ[2:end] - h[1:end-1] .* ℵ[1:end-1]) / simulation.Δt</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">1440-element Vector{Float64}:
  3.3266799733865597e-9
- 1.3339938110304171e-6
- 1.3338875714134202e-6
- 1.32319857410772e-6
- 1.312672309994259e-6
- 1.3023319580893777e-6
- 1.2921778159892424e-6
- 1.2822065172299119e-6
- 1.272413782688766e-6
- 1.2627951042405036e-6
+ 1.3339939317009777e-6
+ 1.3338876920791515e-6
+ 1.3231986938054164e-6
+ 1.3126724287497231e-6
+ 1.3023320759294118e-6
+ 1.2921779329400258e-6
+ 1.282206633316767e-6
+ 1.2724138979361262e-6
+ 1.2627952186719267e-6
  ⋮
- 2.0386339648172565e-7
- 2.0378761948750914e-7
- 2.0371192572180933e-7
- 2.0363631503474607e-7
- 2.0356078727680934e-7
- 2.0348534229885919e-7
- 2.034099799522182e-7
- 2.0333470008839412e-7
- 2.0325950255935716e-7</code></pre><p>All that&#39;s left, really, is to put those <code>lines!</code> in an <code>Axis</code>:</p><pre><code class="language-julia hljs">set_theme!(Theme(fontsize=24, linewidth=4))
+ 2.0386347509088188e-7
+ 2.0378769809805316e-7
+ 2.037120043337411e-7
+ 2.0363639364806563e-7
+ 2.0356086589151667e-7
+ 2.0348542091495428e-7
+ 2.0341005856960858e-7
+ 2.0333477870717227e-7
+ 2.032595811795231e-7</code></pre><p>All that&#39;s left, really, is to put those <code>lines!</code> in an <code>Axis</code>:</p><pre><code class="language-julia hljs">set_theme!(Theme(fontsize=24, linewidth=4))
 
 fig = Figure(size=(1600, 700))
 
@@ -109,4 +110,4 @@ lines!(axh, t ./ day, 1e2 .* h)
 lines!(axℵ, t ./ day, ℵ)
 lines!(axV, 1e2 .* V[1:end-1], 1e6 .* dVdt)
 
-save(&quot;freezing_bucket.png&quot;, fig)</code></pre><p><img src="../freezing_bucket.png" alt/></p><p>If you want more ice, you can increase <code>simulation.stop_time</code> and <code>run!(simulation)</code> again (or just re-run the whole script).</p><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../../physics/discrete_strain_and_stress/">« Discrete strain and stress</a><a class="docs-footer-nextpage" href="../melting_in_spring/">Melting in Spring »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 15 December 2026 16:07">Tuesday 15 December 2026</span>. Using Julia version 1.12.7.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+save(&quot;freezing_bucket.png&quot;, fig)</code></pre><p><img src="../freezing_bucket.png" alt/></p><p>If you want more ice, you can increase <code>simulation.stop_time</code> and <code>run!(simulation)</code> again (or just re-run the whole script).</p><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../../physics/discrete_strain_and_stress/">« Discrete strain and stress</a><a class="docs-footer-nextpage" href="../melting_in_spring/">Melting in Spring »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 22 December 2026 21:24">Tuesday 22 December 2026</span>. Using Julia version 1.12.7.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
