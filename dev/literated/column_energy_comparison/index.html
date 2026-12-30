@@ -132,7 +132,7 @@ println(&quot;Column comparison after &quot;, comparison.elapsed_days, &quot; da
   Max |S_BL - S_mushy|:      1.295e+00 psu
   BL energy error:           1.676e-08 J m^-2
   Mushy energy error:        -2.794e-08 J m^-2
-  Mushy salt error:          9.948e-14 psu m</code></pre><h2 id="Final-profiles"><a class="docs-heading-anchor" href="#Final-profiles">Final profiles</a><a id="Final-profiles-1"></a><a class="docs-heading-anchor-permalink" href="#Final-profiles" title="Permalink"></a></h2><pre><code class="language-julia hljs">z = collect(range(1 / (2Nz), 1 - 1 / (2Nz), length = Nz))
+  Mushy salt error:          1.004e-13 psu m</code></pre><h2 id="Final-profiles"><a class="docs-heading-anchor" href="#Final-profiles">Final profiles</a><a id="Final-profiles-1"></a><a class="docs-heading-anchor-permalink" href="#Final-profiles" title="Permalink"></a></h2><pre><code class="language-julia hljs">z = collect(range(1 / (2Nz), 1 - 1 / (2Nz), length = Nz))
 
 set_theme!(Theme(fontsize = 18, linewidth = 3))
 colors = Makie.wong_colors()
@@ -243,10 +243,10 @@ lines!(axh, melt_times ./ day, melt_thicknesses, color = colors[3])
 lines!(axmT, melt_times ./ day, melt_temperatures, color = colors[5])
 
 save(&quot;column_energy_surface_melt.png&quot;, melt_fig)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi"><span class="sgr36"><span class="sgr1">[ Info: </span></span>Initializing simulation...
-<span class="sgr36"><span class="sgr1">[ Info: </span></span>    ... simulation initialization complete (568.969 ms)
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>    ... simulation initialization complete (591.402 ms)
 <span class="sgr36"><span class="sgr1">[ Info: </span></span>Executing initial time step...
-<span class="sgr36"><span class="sgr1">[ Info: </span></span>    ... initial time step complete (3.868 seconds).
-<span class="sgr36"><span class="sgr1">[ Info: </span></span>Simulation is stopping after running for 4.439 seconds.
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>    ... initial time step complete (3.325 seconds).
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>Simulation is stopping after running for 3.918 seconds.
 <span class="sgr36"><span class="sgr1">[ Info: </span></span>Simulation time 2 days equals or exceeds stop time 2 days.
 Surface melting case after 2.0 days
   Final thickness:            0.718 m
@@ -335,18 +335,18 @@ lines!(axc, comparison_times ./ day, slab_thickness, color = colors[2], linestyl
 axislegend(axc, position = :rb)
 
 save(&quot;column_vs_slab_thickness.png&quot;, slab_fig)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi"><span class="sgr36"><span class="sgr1">[ Info: </span></span>Initializing simulation...
-<span class="sgr36"><span class="sgr1">[ Info: </span></span>    ... simulation initialization complete (132.600 ms)
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>    ... simulation initialization complete (620.516 ms)
 <span class="sgr36"><span class="sgr1">[ Info: </span></span>Executing initial time step...
-<span class="sgr36"><span class="sgr1">[ Info: </span></span>    ... initial time step complete (4.677 seconds).
-<span class="sgr36"><span class="sgr1">[ Info: </span></span>Simulation is stopping after running for 5.328 seconds.
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>    ... initial time step complete (3.441 seconds).
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>Simulation is stopping after running for 4.720 seconds.
 <span class="sgr36"><span class="sgr1">[ Info: </span></span>Simulation time 60 days equals or exceeds stop time 60 days.
 <span class="sgr36"><span class="sgr1">[ Info: </span></span>Initializing simulation...
-<span class="sgr36"><span class="sgr1">[ Info: </span></span>    ... simulation initialization complete (94.807 ms)
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>    ... simulation initialization complete (72.817 ms)
 <span class="sgr36"><span class="sgr1">[ Info: </span></span>Executing initial time step...
-<span class="sgr36"><span class="sgr1">[ Info: </span></span>    ... initial time step complete (823.214 ms).
-<span class="sgr36"><span class="sgr1">[ Info: </span></span>Simulation is stopping after running for 987.236 ms.
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>    ... initial time step complete (753.475 ms).
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>Simulation is stopping after running for 899.677 ms.
 <span class="sgr36"><span class="sgr1">[ Info: </span></span>Simulation time 60 days equals or exceeds stop time 60 days.
 Resolved column vs slab after 60.0 days of identical surface cooling
   Column ice thickness:    0.990 m
   Slab ice thickness:      1.017 m
-  Max |h_column - h_slab|: 2.720e-02 m</code></pre><p><img src="../column_vs_slab_thickness.png" alt/></p><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../freezing_of_a_lake/">« Freezing of a Lake</a><a class="docs-footer-nextpage" href="../ice_advected_by_anticyclone/">Ice advected by anticyclone »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Wednesday 30 December 2026 11:20">Wednesday 30 December 2026</span>. Using Julia version 1.12.7.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+  Max |h_column - h_slab|: 2.720e-02 m</code></pre><p><img src="../column_vs_slab_thickness.png" alt/></p><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../freezing_of_a_lake/">« Freezing of a Lake</a><a class="docs-footer-nextpage" href="../ice_advected_by_anticyclone/">Ice advected by anticyclone »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Wednesday 30 December 2026 18:42">Wednesday 30 December 2026</span>. Using Julia version 1.12.7.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
